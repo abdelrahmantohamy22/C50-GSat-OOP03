@@ -13,6 +13,7 @@ namespace C50_GSat_OOP03
 {
 
 
+    #region shipment
     public struct DeliveryAddress
     {
         public string City = null!;
@@ -109,12 +110,12 @@ namespace C50_GSat_OOP03
             {
                 weight = updateWeight + packingWeight;
             }
-          public class standardShipment : Shipment
+            public class standardShipment : Shipment
             {
                 public standardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
                     : base(trackingCode, description, weight, deliveryFee, destination)
                 {
-                  
+
                 }
                 public override decimal EstimatedCost
                 {
@@ -126,24 +127,24 @@ namespace C50_GSat_OOP03
                     Console.WriteLine($"trackingCode: {TrackingCode}description: {description} weight:{weight}EstimatedCost:{EstimatedCost} ");
                 }
             }
-           public class ExpressShipment:Shipment
+            public class ExpressShipment : Shipment
             {
                 public decimal expressFee;
                 public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
                     : base(trackingCode, description, weight, deliveryFee, destination)
                 {
-                   
+
                 }
                 public override decimal EstimatedCost
                 {
-                    get { return DeliveryFee + (Weight * 5)+expressFee; }
+                    get { return DeliveryFee + (Weight * 5) + expressFee; }
                 }
                 public override void printShipment()
                 {
                     base.printShipment();
                     Console.WriteLine($"trackingCode: {TrackingCode}description: {description} weight:{weight}deliveryFee:{deliveryFee}expressFee:{expressFee} ");
                 }
-                public class InternationalShipment: Shipment
+                public class InternationalShipment : Shipment
                 {
                     public decimal CustomsFee;
                     public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
@@ -189,7 +190,7 @@ namespace C50_GSat_OOP03
                     }
 
                 }
-              
+
             }
             public class DeliveryCenter
             {
@@ -273,9 +274,9 @@ namespace C50_GSat_OOP03
                     for (int i = 0; i < count; i++)
                         shipments[i].printShipment();
                 }
-               public static class DeliveryHelper
+                public static class DeliveryHelper
                 {
-                   public static void PrintShipmentDetails(Shipment shipment)
+                    public static void PrintShipmentDetails(Shipment shipment)
                     {
                         shipment.printShipment();
                     }
@@ -286,6 +287,7 @@ namespace C50_GSat_OOP03
                     {
                     }
                 }
+    #endregion
 
 
             }
@@ -354,4 +356,6 @@ namespace C50_GSat_OOP03
 
             }
         }
-    }  }  
+             
+    
+}   }
